@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tihami Tech News - Article Details</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Tihami Tech News</h1>
+        <nav>
+            <ul>
+                <li><a href="#" data-filter="all">Home</a></li>
+                <li><a href="#" data-filter="embedded">Embedded</a></li>
+                <li><a href="#" data-filter="ai">AI</a></li>
+                <li><a href="#" data-filter="ieee">IEEE</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="article-detail"></main>
+    <div id="chatbot">
+        <div id="chatbot-header">Clark, Your News Assistant</div>
+        <div id="chatbot-body"></div>
+        <input id="chatbot-input" type="text" placeholder="Ask about news (e.g., IoT for today)">
+    </div>
+    <button id="chatbot-toggle">Chat with Clark</button>
+    <footer>
+        <p>&copy; 2025 Tihami Tech News.</p>
+    </footer>
+    <script src="js/script.js"></script>
+    <script>
+        const article = JSON.parse(localStorage.getItem('currentArticle'));
+        if (article) {
+            console.log('Loading article:', article.title);
+            const detailContainer = document.getElementById('article-detail');
+            const img = article.image ? `<img src="${article.image}" alt="${article.title}">` : '';
+            detailContainer.innerHTML = `
+                <h2>${article.title}</h2>
+                <p class="date">Published: ${article.pubDate} | Source: ${article.source.toUpperCase()}</p>
+                ${img}
+                <div class="content">${article.description}</div>
+            `;
+        } else {
+            console.error('No article found in localStorage');
+            document.getElementById('article-detail').innerHTML = '<p>No article found. Return to <a href="index.html">home</a>.</p>';
+        }
+    </script>
+</body>
+</html>
